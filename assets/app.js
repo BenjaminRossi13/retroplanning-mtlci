@@ -490,6 +490,7 @@ function viewHome(){
       <div class="hbtns"><a class="btn pri" href="#dashboard">${esc(t('home_cta'))} →</a>${calUrl()?`<button class="btn glass" data-a="subscribe">${esc(t('sub_btn'))}</button>`:''}</div>
     </div></div>
   ${warnBox(true)}
+  <div class="card panel howc"><h3>💡 ${esc(t('how_t'))}</h3><div class="how">${how.map(([i,a,b])=>`<div><span>${i}</span><div><b>${esc(a)}</b><p>${b}</p></div></div>`).join('')}</div></div>
   ${updHtml}
   <div class="hsec">${esc(t('home_views'))}</div>
   <div class="hgrid">
@@ -500,10 +501,8 @@ function viewHome(){
   </div>
   <div class="hsec">${esc(t('nav_cats'))}</div>
   <div class="hgrid">${CATEGORIES.map(c=>{ const a=byCat(c.key); return card('#cat-'+c.key,esc(cname(c.key)).charAt(0),cname(c.key),t('hd_'+c.key),a.length?t('n_items',{n:a.length}):t('waiting'),c.hex); }).join('')}</div>
-  <div class="grid row2" style="margin-top:22px">
-    <div class="card panel"><h3>💡 ${esc(t('how_t'))}</h3><div class="how">${how.map(([i,a,b])=>`<div><span>${i}</span><div><b>${esc(a)}</b><p>${b}</p></div></div>`).join('')}</div></div>
-    <div style="display:flex;flex-direction:column;gap:14px;min-width:0">${schoolCard()}
-      ${links.length?`<div class="card panel"><h3>🔗 ${esc(t('home_links'))}</h3><div class="qls">${links.join('')}</div></div>`:''}</div>
+  <div class="grid hbot" style="margin-top:22px">${schoolCard()}
+    ${links.length?`<div class="card panel"><h3>🔗 ${esc(t('home_links'))}</h3><div class="qls">${links.join('')}</div></div>`:''}
   </div>`;
 }
 
